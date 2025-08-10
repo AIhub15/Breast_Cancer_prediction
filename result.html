@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+        }
+        .result {
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 5px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .malignant {
+            color: #e74c3c;
+            background-color: #fadbd8;
+        }
+        .benign {
+            color: #2ecc71;
+            background-color: #d5f5e3;
+        }
+        .probability {
+            font-size: 18px;
+            margin: 15px 0;
+        }
+        .confidence {
+            font-style: italic;
+            color: #7f8c8d;
+        }
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .back-btn:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Prediction Result</h1>
+        <div class="result {% if result.prediction == 'Malignant' %}malignant{% else %}benign{% endif %}">
+            {{ result.prediction }}
+        </div>
+        <div class="probability">
+            Probability: {{ "%.2f"|format(result.probability * 100) }}%
+        </div>
+        <div class="confidence">
+            Confidence: {{ result.confidence }}
+        </div>
+        <a href="/" class="back-btn">Back to Form</a>
+    </div>
+</body>
+</html>
